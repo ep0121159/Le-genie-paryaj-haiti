@@ -3,62 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LE GÉNIE PARIYAJ — Demo</title>
+<title>LE GÉNIE PARYAJ — Demo</title>
 <style>
-:root{--navy:#071b33;--navy2:#0d2948;--green:#16b878;--green2:#0c8f5a;--bg:#eef3f7;--ink:#14283d;--muted:#708196;--line:#e2e9ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+:root{--navy:#071b33;--navy2:#0d2948;--green:#16b878;--green2:#0c8f5a;--bg:#eef3f7;--ink:#14283d;--muted:#708196;--line:#e2e9ef;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(120deg,var(--navy),#10395a);color:white;padding:14px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}.mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;font-size:22px;color:#052b20}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#b8d4e8;font-weight:700}
 .actions{display:flex;gap:8px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}.login{background:#173d5d;color:white;border:1px solid #52718b}.signup{background:var(--green);color:#042c20}
 .wrap{max-width:1120px;margin:22px auto;padding:0 16px}.hero{background:linear-gradient(115deg,#0b2744,#12533f);color:white;border-radius:18px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.hero p{margin:0;color:#c8d9e5;max-width:560px;line-height:1.5}.hero-tag{border:1px solid #5caa8a;background:#0d704d55;border-radius:14px;padding:12px 16px;font-weight:800;white-space:nowrap}
 .notice{margin:14px 0;background:#fff8e8;border:1px solid #f2dfb6;color:#76531a;border-radius:10px;padding:11px 14px;font-size:13px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:15px 0}.tab{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 16px;font-weight:750;white-space:nowrap;color:#43566b}.tab.active{background:var(--navy2);color:white;border-color:var(--navy2)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}.section-head h2{font-size:19px;margin:0}.live{color:#d94d4d;font-size:12px;font-weight:900}
-.match{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #0b294008}.league{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800;margin-bottom:12px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.team{font-weight:800}.team:last-child{text-align:right}.vs{font-size:11px;color:var(--muted);font-weight:900}.match-meta{font-size:12px;color:var(--muted);margin-top:8px}.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.odd{background:#f1f5f8;border:1px solid #e2eaf0;border-radius:9px;padding:9px 6px;text-align:center;cursor:pointer}.odd b{display:block;color:#087c50;font-size:16px}.odd span{font-size:11px;color:#607286}.odd.selected{background:#d9f7e9;border:2px solid var(--green);padding:8px 5px}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;height:max-content}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);font-size:13px;line-height:1.5}.empty{border:1px dashed #cbd6df;border-radius:10px;padding:20px;text-align:center;color:#738397;font-size:13px}.clear{margin-top:12px;width:100%;background:#edf2f6;color:#506174}.foot{padding:24px 16px;text-align:center;color:#7a8b9b;font-size:12px}
-@media(max-width:760px){header{padding:12px 14px}.brand{font-size:14px}.actions .btn{padding:9px 10px;font-size:12px}.wrap{margin:14px auto}.hero{padding:20px;display:block}.hero-tag{display:inline-block;margin-top:15px}.layout{grid-template-columns:1fr}.panel{order:-1}.panel .empty{padding:12px}.teams{font-size:14px}}
+.tabs{display:flex;gap:8px;overflow:auto;padding:15px 0;scrollbar-width:thin}.tab{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 16px;font-weight:750;white-space:nowrap;color:#43566b;cursor:pointer}.tab.active{background:var(--navy2);color:white;border-color:var(--navy2)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px;gap:10px}.section-head h2{font-size:19px;margin:0}.live{color:#d94d4d;font-size:12px;font-weight:900}
+.match,.game-card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #0b294008}
+.league,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800;margin-bottom:12px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.team{font-weight:800}.team:last-child{text-align:right}.vs{font-size:11px;color:var(--muted);font-weight:900}.match-meta{font-size:12px;color:var(--muted);margin-top:8px}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.odd{background:#f1f5f8;border:1px solid #e2eaf0;border-radius:9px;padding:9px 6px;text-align:center;cursor:pointer;color:var(--ink)}.odd b{display:block;color:#087c50;font-size:16px}.odd span{font-size:11px;color:#607286}.odd.selected{background:#d9f7e9;border:2px solid var(--green);padding:8px 5px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;height:max-content}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);font-size:13px;line-height:1.5}.empty{border:1px dashed #cbd6df;border-radius:10px;padding:20px;text-align:center;color:#738397;font-size:13px}.clear{margin-top:12px;width:100%;background:#edf2f6;color:#506174}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-card{margin:0}.game-card h3{margin:0 0 7px;font-size:17px}.game-card p{color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 12px}.game-action{border:0;border-radius:8px;background:#e5f7ef;color:#087c50;font-weight:800;padding:9px 12px;cursor:pointer}.number-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.number{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#edf3f7;border:1px solid #dce6ed;font-weight:850}
+.hidden{display:none!important}.foot{padding:24px 16px;text-align:center;color:#7a8b9b;font-size:12px}
+@media(max-width:760px){header{padding:12px 14px}.brand{font-size:14px}.actions .btn{padding:9px 10px;font-size:12px}.wrap{margin:14px auto}.hero{padding:20px;display:block}.hero-tag{display:inline-block;margin-top:15px}.layout{grid-template-columns:1fr}.panel{order:-1}.panel .empty{padding:12px}.teams{font-size:14px}.game-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="mark">✦</div><div>LE GÉNIE PARIYAJ<small>ESPÒ • ESTRATEJI • PASYON</small></div></div>
-  <div class="actions"><button class="btn login" onclick="alert('Demo sèlman — koneksyon poko aktive.')">Konekte</button><button class="btn signup" onclick="alert('Demo sèlman — enskripsyon poko aktive.')">Enskri</button></div>
+  <div class="brand"><div class="mark">✦</div><div>LE GÉNIE PARYAJ<small>ESPÒ • ESTRATEJI • PASYON</small></div></div>
+  <div class="actions"><button class="btn login" onclick="demoMessage('Koneksyon poko aktive nan demonstrasyon sa a.')">Konekte</button><button class="btn signup" onclick="demoMessage('Enskripsyon poko aktive nan demonstrasyon sa a.')">Enskri</button></div>
 </header>
 <main class="wrap">
   <section class="hero">
-    <div><h1>Chwazi match ou. Swiv aksyon an.</h1><p>Byenveni sou LE GÉNIE PARIYAJ — yon demonstrasyon konsepsyon pou yon platfòm espòtif ki fèt pou mache ayisyen an.</p></div>
+    <div><h1>Tout jwèt yo, yon sèl platfòm.</h1><p>Byenveni sou LE GÉNIE PARYAJ — yon demonstrasyon konsepsyon pou espò ak jwèt tradisyonèl ayisyen yo.</p></div>
     <div class="hero-tag">🇭🇹 AYITI • HTG</div>
   </section>
-  <div class="notice"><b>Vèsyon demonstrasyon:</b> match ak kòt ki anba yo se egzanp sèlman. Pa gen depo, retrè oswa paryaj reyèl ki disponib.</div>
-  <nav class="tabs"><button class="tab active">⚽ Foutbòl</button><button class="tab">🏀 Baskètbòl</button><button class="tab">🎾 Tenis</button><button class="tab">🏐 Volebòl</button><button class="tab">🏆 Tout espò</button></nav>
+  <div class="notice"><b>Vèsyon demonstrasyon:</b> tout match, kòt ak seleksyon ki parèt la se egzanp. Pa gen depo, retrè oswa paryaj reyèl ki disponib.</div>
+
+  <nav class="tabs" aria-label="Kategori jwèt">
+    <button class="tab active" data-view="sports">⚽ Espò</button>
+    <button class="tab" data-view="borlette">🎟️ Borlette</button>
+    <button class="tab" data-view="premye">🥇 Premye lo</button>
+    <button class="tab" data-view="dezyem">🥈 Dezyèm lo</button>
+    <button class="tab" data-view="twazyem">🥉 Twazyèm lo</button>
+    <button class="tab" data-view="maryaj">💞 Maryaj</button>
+    <button class="tab" data-view="loto4">🔢 Loto 4 chif</button>
+    <button class="tab" data-view="loto5">🔢 Loto 5 chif</button>
+  </nav>
+
   <div class="layout">
     <section>
-      <div class="section-head"><h2>Match popilè</h2><span class="live">● EGZANP DEMO</span></div>
-      <article class="match">
-        <div class="league">Foutbòl • Chanpyona egzanp</div>
-        <div class="teams"><div class="team">Ekip Lakay</div><div class="vs">VS</div><div class="team">Ekip Vizitè</div></div>
-        <div class="match-meta">Jodi a • 20:00 (lè lokal)</div>
-        <div class="odds"><button class="odd" onclick="pick(this,'Ekip Lakay genyen','1.85')"><span>1</span><b>1.85</b></button><button class="odd" onclick="pick(this,'Match nul','3.20')"><span>X</span><b>3.20</b></button><button class="odd" onclick="pick(this,'Ekip Vizitè genyen','4.10')"><span>2</span><b>4.10</b></button></div>
-      </article>
-      <article class="match">
-        <div class="league">Foutbòl • Match amikal egzanp</div>
-        <div class="teams"><div class="team">Nò FC</div><div class="vs">VS</div><div class="team">Sid United</div></div>
-        <div class="match-meta">Demen • 15:30 (lè lokal)</div>
-        <div class="odds"><button class="odd" onclick="pick(this,'Nò FC genyen','2.10')"><span>1</span><b>2.10</b></button><button class="odd" onclick="pick(this,'Match nul','2.90')"><span>X</span><b>2.90</b></button><button class="odd" onclick="pick(this,'Sid United genyen','3.25')"><span>2</span><b>3.25</b></button></div>
-      </article>
+      <section id="view-sports" class="game-view">
+        <div class="section-head"><h2>Match espòtif</h2><span class="live">● EGZANP DEMO</span></div>
+        <article class="match">
+          <div class="league">Foutbòl • Chanpyona egzanp</div>
+          <div class="teams"><div class="team">Ekip Lakay</div><div class="vs">VS</div><div class="team">Ekip Vizitè</div></div>
+          <div class="match-meta">Orè demonstrasyon • 20:00 (lè lokal)</div>
+          <div class="odds"><button class="odd" onclick="pick(this,'Ekip Lakay genyen','1.85')"><span>1</span><b>1.85</b></button><button class="odd" onclick="pick(this,'Match nul','3.20')"><span>X</span><b>3.20</b></button><button class="odd" onclick="pick(this,'Ekip Vizitè genyen','4.10')"><span>2</span><b>4.10</b></button></div>
+        </article>
+        <article class="match">
+          <div class="league">Baskètbòl • Match egzanp</div>
+          <div class="teams"><div class="team">Nò Basket</div><div class="vs">VS</div><div class="team">Sid Basket</div></div>
+          <div class="match-meta">Orè demonstrasyon • 19:30 (lè lokal)</div>
+          <div class="odds"><button class="odd" onclick="pick(this,'Nò Basket genyen','1.90')"><span>1</span><b>1.90</b></button><button class="odd" onclick="pick(this,'Match egal','—')"><span>X</span><b>—</b></button><button class="odd" onclick="pick(this,'Sid Basket genyen','2.05')"><span>2</span><b>2.05</b></button></div>
+        </article>
+        <div class="game-grid">
+          <article class="game-card"><div class="eyebrow">Lòt espò</div><h3>🎾 Tenis</h3><p>Kategori tenis ap disponib nan estrikti espòtif la.</p></article>
+          <article class="game-card"><div class="eyebrow">Lòt espò</div><h3>🏐 Volebòl</h3><p>Kategori volebòl ap disponib nan estrikti espòtif la.</p></article>
+        </div>
+      </section>
+
+      <section id="view-borlette" class="game-view hidden">
+        <div class="section-head"><h2>Borlette</h2><span class="live">● DEMONSTRASYON</span></div>
+        <article class="game-card"><div class="eyebrow">Chwazi jwèt la</div><h3>Jwèt Borlette</h3><p>Espas sa a ap sèvi pou chwazi tiraj, nimewo ak montan pou chak nimewo. Orè ak règ tiraj yo ap bezwen konfigire nan administrasyon an.</p><div class="number-row"><span class="number">07</span><span class="number">14</span><span class="number">23</span><span class="number">38</span><span class="number">52</span></div><button class="game-action" onclick="demoMessage('Seleksyon Borlette la se yon egzanp sèlman; fich reyèl poko aktive.')">Egzanp seleksyon</button></article>
+      </section>
+
+      <section id="view-premye" class="game-view hidden"><div class="section-head"><h2>Premye lo</h2></div><article class="game-card"><div class="eyebrow">Jwèt tradisyonèl</div><h3>Premye lo</h3><p>Koefisyan ki te defini a: <b>50 fwa</b>. Règ tiraj ak seleksyon nimewo yo ap konfigire anvan aktivasyon.</p><button class="game-action" onclick="demoMessage('Premye lo: demonstrasyon sèlman.')">Gade jwèt la</button></article></section>
+      <section id="view-dezyem" class="game-view hidden"><div class="section-head"><h2>Dezyèm lo</h2></div><article class="game-card"><div class="eyebrow">Jwèt tradisyonèl</div><h3>Dezyèm lo</h3><p>Koefisyan ki te defini a: <b>20 fwa</b>. Règ tiraj ak seleksyon nimewo yo ap konfigire anvan aktivasyon.</p><button class="game-action" onclick="demoMessage('Dezyèm lo: demonstrasyon sèlman.')">Gade jwèt la</button></article></section>
+      <section id="view-twazyem" class="game-view hidden"><div class="section-head"><h2>Twazyèm lo</h2></div><article class="game-card"><div class="eyebrow">Jwèt tradisyonèl</div><h3>Twazyèm lo</h3><p>Koefisyan ki te defini a: <b>10 fwa</b>. Règ tiraj ak seleksyon nimewo yo ap konfigire anvan aktivasyon.</p><button class="game-action" onclick="demoMessage('Twazyèm lo: demonstrasyon sèlman.')">Gade jwèt la</button></article></section>
+      <section id="view-maryaj" class="game-view hidden"><div class="section-head"><h2>Maryaj</h2></div><article class="game-card"><div class="eyebrow">Jwèt tradisyonèl</div><h3>Maryaj</h3><p>Koefisyan ki te defini a: <b>1,000 fwa</b>. Detay fason pou fòme maryaj la ap defini nan règ jwèt la.</p><button class="game-action" onclick="demoMessage('Maryaj: demonstrasyon sèlman.')">Gade jwèt la</button></article></section>
+      <section id="view-loto4" class="game-view hidden"><div class="section-head"><h2>Loto 4 chif</h2></div><article class="game-card"><div class="eyebrow">Jwèt tradisyonèl</div><h3>Loto 4 chif</h3><p>Koefisyan ki te defini a: <b>1,000 fwa</b>. Nimewo a dwe gen 4 chif.</p><button class="game-action" onclick="demoMessage('Loto 4 chif: demonstrasyon sèlman.')">Gade jwèt la</button></article></section>
+      <section id="view-loto5" class="game-view hidden"><div class="section-head"><h2>Loto 5 chif</h2></div><article class="game-card"><div class="eyebrow">Jwèt tradisyonèl</div><h3>Loto 5 chif</h3><p>Koefisyan ki te defini a: <b>25,000 fwa</b>. Nimewo a dwe gen 5 chif.</p><button class="game-action" onclick="demoMessage('Loto 5 chif: demonstrasyon sèlman.')">Gade jwèt la</button></article></section>
     </section>
+
     <aside class="panel">
-      <h3>Koupon demonstrasyon</h3><p>Peze sou youn nan kòt yo pou wè kijan seleksyon an ta parèt.</p>
+      <h3>Koupon demonstrasyon</h3><p>Chwazi yon kòt nan seksyon espò a pou wè kijan yon seleksyon ta parèt.</p>
       <div id="slip" class="empty">Ou poko chwazi okenn kòt.</div>
       <button class="btn clear" onclick="clearPick()">Efase seleksyon</button>
-      <p style="margin-top:14px">Nan yon pwochen etap, n ap defini règ koupon an, verifikasyon rezilta ak kont itilizatè. Fonksyon lajan reyèl ap rete dezaktive jiskaske kondisyon legal ak sekirite yo verifye.</p>
+      <p style="margin-top:14px">Koupon sa a se yon demonstrasyon koòdone sèlman. Fonksyon lajan reyèl ap rete dezaktive jiskaske kondisyon legal, sekirite ak verifikasyon nesesè yo satisfè.</p>
     </aside>
   </div>
 </main>
-<footer class="foot">LE GÉNIE PARIYAJ • Pwototip konsepsyon • Pa yon sèvis paryaj aktif</footer>
+<footer class="foot">LE GÉNIE PARYAJ • Pwototip konsepsyon • Pa yon sèvis paryaj aktif</footer>
 <script>
-function pick(el,name,odd){document.querySelectorAll('.odd').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('slip').className='empty';document.getElementById('slip').innerHTML='<b>'+name+'</b><br>Kòt demonstrasyon: <b>'+odd+'</b><br><small>Pa gen miz an jwèt reyèl.</small>'}
-function clearPick(){document.querySelectorAll('.odd').forEach(x=>x.classList.remove('selected'));document.getElementById('slip').className='empty';document.getElementById('slip').textContent='Ou poko chwazi okenn kòt.'}
+function demoMessage(message){alert(message)}
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.game-view').forEach(x=>x.classList.add('hidden'));
+  tab.classList.add('active');
+  document.getElementById('view-'+tab.dataset.view).classList.remove('hidden');
+}));
+function pick(el,name,odd){
+  document.querySelectorAll('.odd').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  const slip=document.getElementById('slip');
+  slip.className='empty';
+  slip.innerHTML='<b>'+name+'</b><br>Kòt demonstrasyon: <b>'+odd+'</b><br><small>Pa gen miz an jwèt reyèl.</small>';
+}
+function clearPick(){
+  document.querySelectorAll('.odd').forEach(x=>x.classList.remove('selected'));
+  const slip=document.getElementById('slip');
+  slip.className='empty';
+  slip.textContent='Ou poko chwazi okenn kòt.';
+}
 </script>
 </body>
 </html>
