@@ -83,6 +83,22 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:5px 0 0;letter-spacing
 .nav-item .nav-icon{font-size:19px;line-height:1.1}.nav-item.active{color:var(--gold2)}
 .toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#28231a;border:1px solid #d8ad5570;color:var(--gold2);padding:10px 14px;border-radius:12px;font-size:12px;transition:.2s;z-index:40;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.category-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0 22px}
+.category-tile{border:1px solid #d8ad5560;background:linear-gradient(150deg,#1c1b19,#101012);color:var(--text);border-radius:15px;padding:12px 5px;text-align:center;min-width:0}
+.category-tile .cat-icon{display:block;font-size:24px;margin-bottom:5px}
+.category-tile strong{display:block;font-size:11px}
+.category-tile.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #d8ad5540;background:linear-gradient(150deg,#493513,#17120a)}
+.hero-sports{background:radial-gradient(circle at 82% 20%,#b07b2c55,transparent 33%),linear-gradient(110deg,#211a10,#101113 68%,#10251b);border-color:#d8ad5570}
+.live-pills{display:flex;gap:8px;overflow:auto;margin:14px 0}
+.live-pills .subtab{flex:0 0 auto}
+.bollet-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.bollet-game{padding:14px;border:1px solid #d8ad5550;border-radius:14px;background:linear-gradient(145deg,#211b12,#141417);color:var(--text);text-align:left}
+.bollet-game strong{display:block;font-size:13px}.bollet-game small{display:block;color:var(--gold2);margin-top:4px;font-size:11px}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.choice-row .subtab.active{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+@media(max-width:420px){.category-strip{gap:5px}.category-tile{padding:10px 3px}.category-tile .cat-icon{font-size:21px}.category-tile strong{font-size:10px}}
+
 @media(min-width:760px){.quick-actions{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:680px){
  .topbar{height:64px;padding:0 14px}.brand-mark{width:38px;height:38px}.brand-name{font-size:13px}.brand-tag{font-size:8px}
@@ -103,55 +119,45 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:5px 0 0;letter-spacing
 </header>
 <main class="container">
   <section class="page active" id="home">
-    <div class="welcome"><div><div class="eyebrow">BYENVENI SOU PLATFÒM NAN</div><h1>Bonjou, Jwè 👋</h1></div><div class="date">🇭🇹 AYITI · HTG</div></div>
-    <div class="hero"><div class="hero-copy"><div class="eyebrow">LE GÉNIE PARYAJ</div><h2>Chans ou. Estrateji ou. Jwèt ou.</h2><p>Tout jwèt ou yo ansanm nan yon sèl espas, ak yon eksperyans ki senp epi byen òganize.</p><span class="hero-label">🇭🇹 PLATFÒM AYISYEN · HTG</span></div><div class="hero-emblem">♛</div></div>
-    <div class="stats">
-      <div class="stat"><div><div class="stat-label">BALANS DISPONIB</div><div class="stat-note">Bous prensipal ou</div></div><div class="stat-value gold">0.00 HTG</div></div>
-      <div class="stat"><div><div class="stat-label">KUPON AKTIF</div><div class="stat-note">Paryaj an kou</div></div><div class="stat-value">0</div></div>
-      <div class="stat"><div><div class="stat-label">BENEFIS TOTAL</div><div class="stat-note">Depi ou kòmanse</div></div><div class="stat-value positive">0.00 HTG</div></div>
+    <div class="welcome"><div><div class="eyebrow">LE GÉNIE PARYAJ</div><h1>Espò</h1></div><div class="date">🇭🇹 AYITI · HTG</div></div>
+    <div class="hero hero-sports"><div class="hero-copy"><div class="eyebrow">JWE • PARYE • GAGNE</div><h2>Jwe sou espò ou prefere yo</h2><p>Chwazi yon match, gade kòt yo, epi prepare koupon ou. Tout lòt jwèt yo gen espas pa yo.</p><span class="hero-label">⚽ ESPÒ AN PREMYE</span></div><div class="hero-emblem">⚽</div></div>
+    <div class="category-strip">
+      <button class="category-tile active" onclick="showPage('home')"><span class="cat-icon">⚽</span><strong>Espò</strong></button>
+      <button class="category-tile" onclick="showPage('bolet')"><span class="cat-icon">🎱</span><strong>Bòlèt</strong></button>
+      <button class="category-tile" onclick="showPage('casino')"><span class="cat-icon">🎰</span><strong>Kazino</strong></button>
+      <button class="category-tile" onclick="showPage('aviator')"><span class="cat-icon">✈️</span><strong>Aviator</strong></button>
+      <button class="category-tile" onclick="showPage('promos')"><span class="cat-icon">🎁</span><strong>Promos</strong></button>
     </div>
-    <div class="quick-actions">
-      <button class="action" onclick="showPage('wallet')"><span class="action-icon">＋</span><span><strong>Depoze</strong><small>Ajoute lajan nan bous ou</small></span></button>
-      <button class="action" onclick="showPage('wallet')"><span class="action-icon">↗</span><span><strong>Retire</strong><small>Fè demann retrè</small></span></button>
-      <button class="action" onclick="showPage('play')"><span class="action-icon">⚽</span><span><strong>Kòmanse jwe</strong><small>Chwazi yon jwèt</small></span></button>
-      <button class="action" onclick="showPage('coupons')"><span class="action-icon">▤</span><span><strong>Koupon mwen</strong><small>Swiv seleksyon ou yo</small></span></button>
-    </div>
-    <div class="section-title"><h3>Chwazi jwèt ou</h3><button class="text-link" onclick="showPage('play')">Wè tout jwèt →</button></div>
-    <div class="game-grid">
-      <button class="game" onclick="showPage('play','sports')"><div class="game-icon">⚽</div><strong>Paryaj espòtif</strong><small>Match ak chanpyona</small></button>
-      <button class="game" onclick="showPage('play','bolet')"><div class="game-icon">🎱</div><strong>Bòlèt</strong><small>Chwazi nimewo ou</small></button>
-      <button class="game" onclick="showPage('play','loto')"><div class="game-icon">🔢</div><strong>Loto</strong><small>4 chif · 5 chif</small></button>
-      <button class="game" onclick="showPage('play','maryaj')"><div class="game-icon">💛</div><strong>Maryaj</strong><small>Jwe nimewo an pè</small></button>
-    </div>
-    <div class="section-title"><h3>Match an vedèt</h3><span class="pill">DEMO</span></div>
-    <article class="match-card">
-      <div class="match-top"><span>⚽ FOUTBÒL · CHANPYONA DEMO</span><span>JODI A · 20:00</span></div>
-      <div class="match-teams"><div class="team">Nò FC</div><div class="versus">VS</div><div class="team">Sid United</div></div>
-      <div class="odds"><button class="odd" onclick="addPick('Nò FC genyen','1.85')"><span>1</span><b>1.85</b></button><button class="odd" onclick="addPick('Match nul','3.20')"><span>X</span><b>3.20</b></button><button class="odd" onclick="addPick('Sid United genyen','4.10')"><span>2</span><b>4.10</b></button></div>
-    </article>
-    <div class="info">Vèsyon demonstrasyon: montan, match ak kòt yo se egzanp. Pa gen depo, retrè oswa paryaj reyèl ki aktive.</div>
+    <div class="live-pills"><button class="subtab active" onclick="filterSports('top',this)">🔥 Top match</button><button class="subtab" onclick="filterSports('live',this)">🔴 An dirèk</button><button class="subtab" onclick="filterSports('upcoming',this)">📅 Ap vini</button></div>
+    <div class="section-title"><h3>Match popilè</h3><span class="pill">KÒT DEMO</span></div>
+    <article class="match-card"><div class="match-top"><span>⚽ PREMIER LEAGUE</span><span>Jodi a · 15:45</span></div><div class="match-teams"><div class="team">Arsenal</div><div class="versus">VS</div><div class="team">Chelsea</div></div><div class="odds"><button class="odd" onclick="addPick('Arsenal genyen','1.85')"><span>1</span><b>1.85</b></button><button class="odd" onclick="addPick('Arsenal - Chelsea: Nul','3.60')"><span>X</span><b>3.60</b></button><button class="odd" onclick="addPick('Chelsea genyen','4.20')"><span>2</span><b>4.20</b></button></div></article>
+    <article class="match-card"><div class="match-top"><span>⚽ LIGA ESPANYÒL</span><span>Jodi a · 18:00</span></div><div class="match-teams"><div class="team">Real Madrid</div><div class="versus">VS</div><div class="team">Barcelona</div></div><div class="odds"><button class="odd" onclick="addPick('Real Madrid genyen','1.72')"><span>1</span><b>1.72</b></button><button class="odd" onclick="addPick('Real Madrid - Barcelona: Nul','3.80')"><span>X</span><b>3.80</b></button><button class="odd" onclick="addPick('Barcelona genyen','4.10')"><span>2</span><b>4.10</b></button></div></article>
+    <div class="section-title"><h3>Top combinés</h3><button class="text-link" onclick="showPage('coupons')">Gade koupon →</button></div>
+    <div class="panel"><div class="list-row"><div><strong>⭐ #1 · Arsenal + Real Madrid</strong><small>2 match nan yon sèl konbine</small></div><span class="amount gold">2.50</span></div><div class="list-row"><div><strong>⭐ #2 · Chelsea + Barcelona</strong><small>2 match nan yon sèl konbine</small></div><span class="amount gold">3.10</span></div></div>
+    <div class="info">Sa a se yon demonstrasyon. Match ak kòt yo se egzanp; pa gen paryaj reyèl ki aktive.</div>
   </section>
 
-  <section class="page" id="play">
-    <div class="welcome"><div><div class="eyebrow">CHWAZI KATEGORI OU</div><h1>Jwe kounye a</h1></div><span class="pill">DEMO</span></div>
-    <div class="subtabs" id="playTabs">
-      <button class="subtab active" data-tab="sports" onclick="switchPlay('sports')">⚽ Espò</button>
-      <button class="subtab" data-tab="bolet" onclick="switchPlay('bolet')">🎱 Bòlèt</button>
-      <button class="subtab" data-tab="loto" onclick="switchPlay('loto')">🔢 Loto</button>
-      <button class="subtab" data-tab="maryaj" onclick="switchPlay('maryaj')">💛 Maryaj</button>
+  <section class="page" id="bolet">
+    <div class="page-heading"><div><div class="eyebrow">ESPAS BÒLÈT</div><h1>Bòlèt</h1></div><span class="pill">HTG</span></div>
+    <div class="hero"><div class="hero-copy"><h2>Chwazi tiraj ou</h2><p>New York, Florida oswa Georgia. Tout kalite jwèt bòlèt yo disponib sèlman nan seksyon sa a.</p><span class="hero-label">🎱 TIRAJ MIDI AK ASWÈ</span></div><div class="hero-emblem">🎱</div></div>
+    <div class="panel"><div class="section-title" style="margin-top:0"><h3>Chwazi kote tiraj la</h3></div><div class="choice-row" id="drawPlaces"><button class="subtab active" onclick="chooseDraw('New York',this)">New York</button><button class="subtab" onclick="chooseDraw('Florida',this)">Florida</button><button class="subtab" onclick="chooseDraw('Georgia',this)">Georgia</button></div><div class="section-title"><h3>Chwazi lè tiraj la</h3></div><div class="choice-row" id="drawTimes"><button class="subtab active" onclick="chooseTime('MIDI',this)">☀️ Midi</button><button class="subtab" onclick="chooseTime('ASWÈ',this)">🌙 Aswè</button></div><div class="info" id="drawSummary">Tiraj ou chwazi: New York · MIDI</div></div>
+    <div class="section-title"><h3>Kalite jwèt Bòlèt</h3></div>
+    <div class="bollet-game-grid">
+      <button class="bollet-game" onclick="selectBolletGame('Loto 4 chif','1000x',4)"><span class="cat-icon">🔢</span><strong>Loto 4 chif</strong><small>Peman: 1000 fwa</small></button>
+      <button class="bollet-game" onclick="selectBolletGame('Loto 5 chif','25000x',5)"><span class="cat-icon">🎯</span><strong>Loto 5 chif</strong><small>Peman: 25,000 fwa</small></button>
+      <button class="bollet-game" onclick="selectBolletGame('Maryaj','1000x',2)"><span class="cat-icon">💛</span><strong>Maryaj</strong><small>Peman: 1000 fwa</small></button>
+      <button class="bollet-game" onclick="selectBolletGame('Premye lo','50x',2)"><span class="cat-icon">🥇</span><strong>Premye lo</strong><small>Peman: 50 fwa</small></button>
+      <button class="bollet-game" onclick="selectBolletGame('Dezyèm lo','20x',2)"><span class="cat-icon">🥈</span><strong>Dezyèm lo</strong><small>Peman: 20 fwa</small></button>
+      <button class="bollet-game" onclick="selectBolletGame('Twazyèm lo','10x',2)"><span class="cat-icon">🥉</span><strong>Twazyèm lo</strong><small>Peman: 10 fwa</small></button>
     </div>
-    <div id="sportsView">
-      <div class="section-title"><h3>Match foutbòl</h3><span class="pill">KÒT DEMO</span></div>
-      <article class="match-card"><div class="match-top"><span>CHANPYONA EGZANP</span><span>JODI A · 20:00</span></div><div class="match-teams"><div class="team">Ekip Lakay</div><div class="versus">VS</div><div class="team">Ekip Vizitè</div></div><div class="odds"><button class="odd" onclick="addPick('Ekip Lakay genyen','1.85')"><span>1</span><b>1.85</b></button><button class="odd" onclick="addPick('Match nul','3.20')"><span>X</span><b>3.20</b></button><button class="odd" onclick="addPick('Ekip Vizitè genyen','4.10')"><span>2</span><b>4.10</b></button></div></article>
-      <article class="match-card"><div class="match-top"><span>MATCH AMIKAL DEMO</span><span>DEMEN · 15:30</span></div><div class="match-teams"><div class="team">Nò FC</div><div class="versus">VS</div><div class="team">Sid United</div></div><div class="odds"><button class="odd" onclick="addPick('Nò FC genyen','2.10')"><span>1</span><b>2.10</b></button><button class="odd" onclick="addPick('Match nul','2.90')"><span>X</span><b>2.90</b></button><button class="odd" onclick="addPick('Sid United genyen','3.25')"><span>2</span><b>3.25</b></button></div></article>
-      <button class="gold-btn full" onclick="showPage('coupons')">Gade koupon mwen →</button>
-    </div>
-    <div id="boletView" style="display:none">
-      <div class="panel"><div class="eyebrow">BÒLÈT AYISYEN</div><h3>Chwazi tiraj la</h3><div class="subtabs"><button class="subtab active">New York</button><button class="subtab">Florida</button><button class="subtab">Georgia</button></div><div class="subtabs"><button class="subtab active">Midi</button><button class="subtab">Aswè</button></div><div class="field"><label>NIMEWO OU VLE JWE (2 CHIF)</label><input id="boletNumber" inputmode="numeric" maxlength="2" placeholder="Egzanp: 27"></div><div class="field"><label>MIZ OU (HTG)</label><input id="boletStake" type="number" min="10" placeholder="Minimòm 10 HTG"></div><button class="gold-btn full" onclick="addBolet()">Ajoute nimewo nan koupon</button><p class="stat-note">Ou ka ajoute plizyè nimewo. Pri koupon an ap ogmante selon kantite nimewo yo.</p></div>
-    </div>
-    <div id="lotoView" style="display:none"><div class="panel"><div class="eyebrow">LOTO</div><h3>Chwazi kalite loto</h3><div class="subtabs"><button class="subtab active">Loto 4 chif · 1000x</button><button class="subtab">Loto 5 chif · 25000x</button></div><div class="field"><label>NIMEWO</label><input inputmode="numeric" placeholder="Antre nimewo ou"></div><div class="field"><label>MIZ OU (HTG)</label><input type="number" min="10" placeholder="Minimòm 10 HTG"></div><button class="gold-btn full" onclick="notify('Demonstrasyon sèlman — pa gen miz reyèl.')">Ajoute nan koupon</button></div></div>
-    <div id="maryajView" style="display:none"><div class="panel"><div class="eyebrow">MARYAJ · 1000x</div><h3>Antre de nimewo yo</h3><div class="field"><label>PREMYE NIMEWO</label><input inputmode="numeric" maxlength="2" placeholder="00"></div><div class="field"><label>DEZYÈM NIMEWO</label><input inputmode="numeric" maxlength="2" placeholder="00"></div><div class="field"><label>MIZ OU (HTG)</label><input type="number" min="10" placeholder="Minimòm 10 HTG"></div><button class="gold-btn full" onclick="notify('Demonstrasyon sèlman — pa gen miz reyèl.')">Ajoute nan koupon</button></div></div>
+    <div class="panel" id="bolletForm"><div class="eyebrow">KÒMANSE JWE</div><h3 id="bolletFormTitle">Chwazi yon kalite jwèt anlè a</h3><p class="stat-note" id="bolletFormHint">Apre ou fin chwazi jwèt la, antre nimewo ou ak miz ou.</p><div class="field"><label>NIMEWO OU</label><input id="bolletNumber" inputmode="numeric" placeholder="Chwazi kalite jwèt la anvan" disabled></div><div class="field"><label>MIZ OU (HTG)</label><input id="bolletStake" type="number" min="10" placeholder="Minimòm 10 HTG"></div><button class="gold-btn full" onclick="addBolet()">Ajoute nan koupon</button><p class="stat-note">Ou ka mete plizyè nimewo sou koupon an. Minimòm miz: 10 HTG.</p></div>
   </section>
+
+  <section class="page" id="casino"><div class="page-heading"><div><div class="eyebrow">ZÒN JWÈT</div><h1>Kazino</h1></div><span class="pill">DEMO</span></div><div class="hero"><div class="hero-copy"><h2>Byenveni nan Kazino</h2><p>Chwazi jwèt ou ta renmen dekouvri.</p></div><div class="hero-emblem">🎰</div></div><div class="game-grid"><button class="game" onclick="notify('Roulette poko aktive.')"><div class="game-icon">🎡</div><strong>Roulette</strong><small>Byento</small></button><button class="game" onclick="notify('Blackjack poko aktive.')"><div class="game-icon">🂡</div><strong>Blackjack</strong><small>Byento</small></button><button class="game" onclick="notify('Slots poko aktive.')"><div class="game-icon">🎰</div><strong>Slots</strong><small>Byento</small></button><button class="game" onclick="notify('Poker poko aktive.')"><div class="game-icon">🃏</div><strong>Poker</strong><small>Byento</small></button></div></section>
+
+  <section class="page" id="aviator"><div class="page-heading"><div><div class="eyebrow">ZÒN JWÈT</div><h1>Aviator</h1></div><span class="pill">DEMO</span></div><div class="panel" style="text-align:center;padding:34px 18px"><div style="font-size:64px">✈️</div><h2>Aviator</h2><p class="stat-note">Espas jwèt Aviator la ap konstwi. Li poko konekte ak yon founisè jwèt.</p><button class="gold-btn" onclick="notify('Aviator poko aktive.')">Byento</button></div></section>
+
+  <section class="page" id="promos"><div class="page-heading"><div><div class="eyebrow">BONUS AK OFÈ</div><h1>Promos</h1></div><span class="pill">DEMO</span></div><div class="panel"><div style="font-size:38px">🎁</div><h3>Pwomosyon yo</h3><p class="stat-note">Pwomosyon ak kondisyon yo ap parèt isit la lè sistèm nan pare.</p></div></section>
 
   <section class="page" id="coupons">
     <div class="welcome"><div><div class="eyebrow">SELEKSYON OU YO</div><h1>Koupon mwen</h1></div><span class="pill">0 AKTIF</span></div>
@@ -181,8 +187,8 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:5px 0 0;letter-spacing
   </section>
 </main>
 <nav class="bottom-nav">
-  <button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="nav-icon">⌂</span>Akèy</button>
-  <button class="nav-item" data-page="play" onclick="showPage('play')"><span class="nav-icon">⚽</span>Jwe</button>
+  <button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="nav-icon">⚽</span>Espò</button>
+  <button class="nav-item" data-page="bolet" onclick="showPage('bolet')"><span class="nav-icon">🎱</span>Bòlèt</button>
   <button class="nav-item" data-page="coupons" onclick="showPage('coupons')"><span class="nav-icon">▤</span>Koupon</button>
   <button class="nav-item" data-page="wallet" onclick="showPage('wallet')"><span class="nav-icon">◈</span>Bous</button>
   <button class="nav-item" data-page="account" onclick="showPage('account')"><span class="nav-icon">♙</span>Kont</button>
@@ -191,14 +197,19 @@ h1{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:5px 0 0;letter-spacing
 </div>
 <script>
 let picks=[];
-function showPage(id,sub){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='play'&&sub)switchPlay(sub)}
-function switchPlay(tab){document.querySelectorAll('#playTabs .subtab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['sports','bolet','loto','maryaj'].forEach(t=>document.getElementById(t+'View').style.display=t===tab?'block':'none')}
-function addPick(name,odd){if(!picks.some(p=>p.name===name)){picks.push({name,odd})}renderPicks();notify('Seleksyon an ajoute nan koupon demo a.')}
-function addBolet(){let n=document.getElementById('boletNumber').value.trim(),s=Number(document.getElementById('boletStake').value);if(!/^\d{2}$/.test(n)||s<10){notify('Antre yon nimewo 2 chif ak yon miz omwen 10 HTG.');return}picks.push({name:'Bòlèt '+n,odd:'Miz '+s+' HTG'});renderPicks();document.getElementById('boletNumber').value='';notify('Nimewo a ajoute nan koupon demo a.')}
-function renderPicks(){let html=picks.length?picks.map((p,i)=>`<div class="list-row"><div><strong>${p.name}</strong><small>${p.odd}</small></div><button class="text-link" onclick="removePick(${i})">Retire</button></div>`).join(''):'Ou poko chwazi okenn seleksyon.<br><small>Chwazi yon kòt nan seksyon Jwe a.</small>';document.getElementById('couponContent').innerHTML=html}
-function removePick(i){picks.splice(i,1);renderPicks()}
-function clearPicks(){picks=[];renderPicks();notify('Seleksyon yo efase.')}
-let toastTimer;function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+let selectedDrawPlace='New York', selectedDrawTime='MIDI', selectedBolletType='', selectedBolletDigits=0;
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+function filterSports(kind,button){document.querySelectorAll('.live-pills .subtab').forEach(b=>b.classList.remove('active'));button.classList.add('active');notify(kind==='live'?'Lis match an dirèk yo ap parèt isit la.':kind==='upcoming'?'Lis match k ap vini yo ap parèt isit la.':'Top match yo chwazi.');}
+function chooseDraw(place,button){selectedDrawPlace=place;document.querySelectorAll('#drawPlaces .subtab').forEach(b=>b.classList.remove('active'));button.classList.add('active');updateDrawSummary();}
+function chooseTime(time,button){selectedDrawTime=time;document.querySelectorAll('#drawTimes .subtab').forEach(b=>b.classList.remove('active'));button.classList.add('active');updateDrawSummary();}
+function updateDrawSummary(){document.getElementById('drawSummary').textContent='Tiraj ou chwazi: '+selectedDrawPlace+' · '+selectedDrawTime;}
+function selectBolletGame(name,payout,digits){selectedBolletType=name;selectedBolletDigits=digits;document.getElementById('bolletFormTitle').textContent=name+' · '+payout;document.getElementById('bolletFormHint').textContent='Antre '+digits+' chif pou '+name+'. Tiraj: '+selectedDrawPlace+' · '+selectedDrawTime;let n=document.getElementById('bolletNumber');n.disabled=false;n.maxLength=digits;n.placeholder='Antre '+digits+' chif';n.value='';n.focus();}
+function addPick(name,odd){if(!picks.some(p=>p.name===name)){picks.push({name,odd})}renderPicks();notify('Seleksyon an ajoute nan koupon demo a.');}
+function addBolet(){let n=document.getElementById('bolletNumber').value.trim(),s=Number(document.getElementById('bolletStake').value);if(!selectedBolletType){notify('Chwazi kalite jwèt Bòlèt la anvan.');return}if(!new RegExp('^\\d{'+selectedBolletDigits+'}$').test(n)||s<10){notify('Verifye kantite chif yo epi mete yon miz omwen 10 HTG.');return}picks.push({name:selectedBolletType+' · '+n+' · '+selectedDrawPlace+' '+selectedDrawTime,odd:'Miz '+s+' HTG'});renderPicks();document.getElementById('bolletNumber').value='';notify('Seleksyon Bòlèt la ajoute nan koupon demo a.');}
+function renderPicks(){let html=picks.length?picks.map((p,i)=>`<div class="list-row"><div><strong>${p.name}</strong><small>${p.odd}</small></div><button class="text-link" onclick="removePick(${i})">Retire</button></div>`).join(''):'Ou poko chwazi okenn seleksyon.<br><small>Chwazi yon kòt nan Espò oswa yon nimewo nan Bòlèt.</small>';document.getElementById('couponContent').innerHTML=html;}
+function removePick(i){picks.splice(i,1);renderPicks();}
+function clearPicks(){picks=[];renderPicks();notify('Seleksyon yo efase.');}
+let toastTimer;function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
 </script>
 </body>
 </html>
