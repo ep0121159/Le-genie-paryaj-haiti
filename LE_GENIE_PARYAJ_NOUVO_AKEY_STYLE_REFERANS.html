@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="ht">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/>
+<title>LE GÉNIE PARYAJ</title>
+<style>
+:root{
+  --bg:#0b0b0d;--surface:#141417;--surface2:#1c1c20;--surface3:#242429;
+  --gold:#d8ad55;--gold2:#f0cf82;--gold-soft:rgba(216,173,85,.13);
+  --text:#f5f1e8;--muted:#a7a19a;--line:rgba(255,255,255,.09);
+  --green:#48c78e;--red:#ef7777;--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;padding-bottom:88px}
+.topbar{height:72px;position:sticky;top:0;z-index:20;background:rgba(11,11,13,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1120px)/2))}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--gold2),#9c712a);color:#17120a;display:grid;place-items:center;font-size:22px;font-weight:950;box-shadow:0 5px 20px #d8ad552b}
+.brand-name{font-size:15px;font-weight:900;letter-spacing:.65px;white-space:nowrap}
+.brand-tag{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:800;margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;font-size:17px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-soft);border:1px solid #d8ad5570;color:var(--gold2);display:grid;place-items:center;font-weight:900}
+.container{max-width:1120px;margin:0 auto;padding:24px 18px}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.8px;font-weight:900;text-transform:uppercase}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:5px 0 0;letter-spacing:-.7px}
+.date{color:var(--muted);font-size:12px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;border:1px solid #d8ad5540;border-radius:22px;padding:23px;background:radial-gradient(circle at 88% 18%,#75551c70,transparent 32%),linear-gradient(115deg,#292015,#171511 58%,#101012);display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d8ad5524;border-radius:50%;right:36px;top:-90px;box-shadow:0 0 0 22px #d8ad5508,0 0 0 46px #d8ad5506}
+.hero-copy{position:relative;z-index:1}
+.hero h2{font-size:clamp(20px,3vw,28px);margin:0 0 7px;max-width:560px}
+.hero p{margin:0;color:#c8bda9;max-width:560px;font-size:13px}
+.hero-emblem{position:relative;z-index:1;width:94px;height:94px;border-radius:50%;border:1px solid #d8ad5570;background:#d8ad5512;display:grid;place-items:center;font-size:45px;color:var(--gold2)}
+.hero-label{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:7px 11px;border-radius:30px;background:#d8ad5518;border:1px solid #d8ad5544;color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:.6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:700}
+.stat-value{font-size:21px;font-weight:900;margin-top:5px;letter-spacing:-.3px}
+.stat-note{font-size:10px;color:var(--muted);margin-top:2px}
+.gold{color:var(--gold2)}
+.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:16px 0 23px}
+.action{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:15px;color:var(--text)}
+.action-icon{width:40px;height:40px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold2);font-size:19px}
+.action strong{display:block;font-size:13px}.action small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.section-title h3{font-size:17px;margin:0}
+.text-link{border:0;background:none;color:var(--gold2);font-size:12px;font-weight:800}
+.game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.game{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:15px 10px;text-align:center;color:var(--text)}
+.game-icon{font-size:25px;margin-bottom:7px}.game strong{display:block;font-size:12px}.game small{color:var(--muted);font-size:10px}
+.match-card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}
+.match-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.6px}
+.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:15px 0 12px}
+.team{font-size:14px;font-weight:850}.team:last-child{text-align:right}.versus{font-size:10px;color:var(--gold);font-weight:900}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.odd{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:9px 6px}
+.odd span{display:block;color:var(--muted);font-size:10px}.odd b{display:block;color:var(--gold2);font-size:15px;margin-top:2px}
+.odd.selected{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px #d8ad5530}
+.page{display:none}.page.active{display:block}
+.subtabs{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}
+.subtab{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:30px;padding:9px 14px;font-size:12px;font-weight:800}
+.subtab.active{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:15px;align-items:start}
+.coupon-pick{border:1px dashed #d8ad5570;border-radius:13px;padding:14px;color:var(--muted);font-size:12px;text-align:center}
+.gold-btn{border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;font-weight:900}
+.ghost-btn{border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:var(--surface2);color:var(--text);font-weight:800}
+.full{width:100%}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:800}.field input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--surface2);color:var(--text);outline:none}.field input:focus{border-color:var(--gold)}
+.pill{display:inline-flex;padding:5px 9px;border-radius:30px;background:var(--gold-soft);color:var(--gold2);font-size:10px;font-weight:900}
+.info{padding:12px;border-radius:12px;background:#d8ad550e;border:1px solid #d8ad5530;color:#c9b995;font-size:11px;line-height:1.5}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}.list-row strong{font-size:12px}.list-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.amount{font-weight:900;font-size:13px}.positive{color:var(--green)}
+.profile-head{display:flex;align-items:center;gap:13px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:17px;margin-bottom:12px}
+.profile-avatar{width:54px;height:54px;border-radius:50%;background:var(--gold-soft);border:1px solid #d8ad5566;color:var(--gold2);display:grid;place-items:center;font-size:20px;font-weight:900}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:9px max(8px,calc((100vw - 720px)/2)) calc(9px + env(safe-area-inset-bottom));background:rgba(17,17,20,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav-item{border:0;background:none;color:#8e8982;display:grid;justify-items:center;gap:3px;padding:4px 2px;font-size:10px;font-weight:800}
+.nav-item .nav-icon{font-size:19px;line-height:1.1}.nav-item.active{color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:95px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#28231a;border:1px solid #d8ad5570;color:var(--gold2);padding:10px 14px;border-radius:12px;font-size:12px;transition:.2s;z-index:40;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:760px){.quick-actions{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){
+ .topbar{height:64px;padding:0 14px}.brand-mark{width:38px;height:38px}.brand-name{font-size:13px}.brand-tag{font-size:8px}
+ .container{padding:18px 14px}.welcome{align-items:flex-start}.date{font-size:10px}
+ .hero{padding:18px}.hero-emblem{width:68px;height:68px;font-size:32px}.hero p{font-size:12px}
+ .stats{gap:8px}.stat{padding:12px 10px}.stat-value{font-size:17px}.stat-label{font-size:10px}
+ .game-grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.coupon-side{order:-1}
+ .quick-actions{gap:8px}.action{padding:11px}.action-icon{width:35px;height:35px}
+}
+@media(max-width:380px){.brand-name{font-size:11px}.hero-emblem{display:none}.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.stat-value{margin:0}}
+
+.promo-slider{position:relative;margin:0 0 18px;overflow:hidden;border-radius:17px;border:1px solid #d8ad5570;background:#111;box-shadow:0 8px 26px #0008}
+.promo-slide{display:none;position:relative;min-height:112px;aspect-ratio:3/1;background:#15130e center/cover no-repeat;cursor:pointer}
+.promo-slide.active{display:block}
+.promo-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05050520,#05050508 60%,#05050535)}
+.promo-dots{position:absolute;right:12px;bottom:9px;z-index:2;display:flex;gap:5px}
+.promo-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#ffffff75}.promo-dot.active{width:19px;border-radius:8px;background:var(--gold2)}
+.game-strip{display:flex;gap:9px;overflow-x:auto;padding:3px 0 10px;margin:0 0 16px;scrollbar-width:none}.game-strip::-webkit-scrollbar{display:none}
+.game-chip{flex:0 0 94px;min-height:86px;border:1px solid #d8ad5540;border-radius:14px;background:linear-gradient(160deg,#222018,#111114);color:var(--text);display:grid;align-content:center;justify-items:center;gap:5px;padding:9px 6px}
+.game-chip span{font-size:25px}.game-chip strong{font-size:11px;white-space:nowrap}.game-chip:active{border-color:var(--gold);transform:scale(.98)}
+.promo-card{border:1px solid #d8ad5555;border-radius:16px;padding:16px;margin:0 0 12px;background:linear-gradient(115deg,#211b10,#121214 70%)}
+.promo-card h3{margin:0 0 5px;color:var(--gold2)}.promo-card p{margin:0;color:var(--muted);font-size:12px}.promo-card .pill{margin-top:11px}
+.game-placeholder{min-height:150px;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed #d8ad5570;border-radius:16px;background:radial-gradient(circle at 50% 0%,#d8ad5516,transparent 60%),var(--surface)}
+.game-placeholder .big{font-size:42px}.game-placeholder h3{margin:7px 0 3px}.game-placeholder p{margin:0;color:var(--muted);font-size:12px;max-width:320px}
+@media(max-width:680px){.promo-slide{min-height:100px;aspect-ratio:3.2/1}.game-chip{flex-basis:83px;min-height:80px}}
+
+
+/* CORRECTION VISUELLE : THEME BLANC & OR + CONTENU ACCUEIL VISIBLE */
+:root{
+ --bg:#ffffff;--surface:#ffffff;--surface2:#fffaf0;--surface3:#f7f1e4;
+ --gold:#c99518;--gold2:#e0ad28;--gold-soft:rgba(201,149,24,.12);
+ --text:#171717;--muted:#686868;--line:rgba(35,30,20,.13);
+ --green:#23865a;--red:#c84444;--radius:18px;
+}
+html,body{background:#fff!important;color:#171717!important}
+body{color:#171717!important}
+.topbar{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e7d7aa!important;box-shadow:0 3px 14px rgba(0,0,0,.045)}
+.brand-mark{background:linear-gradient(145deg,#f7d978,#c99518)!important;color:#171717!important}
+.brand-tag,.date,.stat-label,.stat-note,.action small,.game small{color:#686868!important}
+.icon-btn{background:#fff!important;color:#171717!important;border-color:#dfd3b6!important}
+.avatar{background:#fff8e6!important;color:#9b6c00!important;border-color:#d7ad48!important}
+.container{background:#fff!important}
+.welcome{margin-bottom:16px!important}
+.eyebrow,.gold{color:#a87500!important}
+h1,h2,h3,strong,.brand-name{color:#171717}
+.promo-slider{display:block!important;min-height:132px!important;background:#fff8e6!important;border:1px solid #d9b34d!important;box-shadow:0 5px 18px rgba(0,0,0,.06)!important}
+.promo-slide{min-height:132px!important;background-color:#f7edcf!important;background-size:cover!important;background-position:center!important}
+.promo-slide.active{display:flex!important;visibility:visible!important;opacity:1!important}
+.promo-slide:not(.active){display:none!important}
+.promo-slide:after{background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,0))!important}
+.promo-slide h2,.promo-slide h3,.promo-slide p,.promo-slide strong{color:#171717!important;text-shadow:none!important}
+.promo-dot{background:#b9a36b!important}.promo-dot.active{background:#c99518!important}
+.game-chip,.game,.stat,.action,.match-card,.panel,.promo-card,.game-placeholder,.coupon-pick{background:#fff!important;color:#171717!important;border:1px solid #e6dcc4!important;box-shadow:0 3px 12px rgba(0,0,0,.035)}
+.game-chip{background:#fffaf0!important}
+.game-chip strong,.game strong,.action strong,.match-card strong,.panel strong{color:#171717!important}
+.game-chip small,.game small,.action small,.panel p,.match-meta{color:#686868!important}
+.match-card,.panel{background:#fff!important}
+.odd{background:#fff8e6!important;color:#171717!important;border-color:#e4d4aa!important}
+.odd span{color:#686868!important}.odd b{color:#986b00!important}
+.subtab{background:#fff!important;color:#555!important;border-color:#e1d6bd!important}
+.subtab.active,.gold-btn{background:#d9a928!important;color:#171717!important;border-color:#c99518!important}
+.ghost-btn{background:#fff!important;color:#171717!important;border-color:#dfd3b6!important}
+.bottom-nav,.nav-bar{background:rgba(255,255,255,.98)!important;border-top:1px solid #e6dcc4!important}
+.nav-item{color:#666!important}.nav-item.active{color:#a87500!important}
+.pill{background:#fff3ce!important;color:#8d6500!important}
+/* Pa kite ekran Akèy vid menm si gen erè nan script navigasyon an. */
+#home.page.active{display:block!important;visibility:visible!important;opacity:1!important}
+#home>.welcome,#home>.promo-slider,#home>.game-strip,#home>.section-title,#home>.match-card,#home>.panel,#home>.stats,#home>.quick-actions,#home>section,#home>div{visibility:visible}
+#home>.promo-slider,#home>.game-strip{width:100%;}
+@media(max-width:600px){.container{padding:18px 14px!important}.promo-slide{min-height:118px!important}.game-chip{flex-basis:88px}}
+
+
+/* THEME DEFINITIF : BLAN + LÒ, AK YON NOUVO LOGO */
+:root{
+ --bg:#ffffff;--surface:#ffffff;--surface2:#fffaf0;--surface3:#f6efdf;
+ --gold:#b98208;--gold2:#d5a323;--gold-soft:rgba(213,163,35,.13);
+ --text:#171717;--muted:#686868;--line:#e7dcc2;
+}
+html,body,.app,.container{background:#fff!important;color:#171717!important}
+.topbar{background:#fff!important;border-bottom:1px solid #e8d8ad!important;box-shadow:0 3px 15px rgba(40,30,10,.06)!important}
+.brand-mark{width:46px!important;height:46px!important;padding:2px!important;border-radius:50%!important;background:#fffaf0!important;border:1px solid #d5a323!important;box-shadow:0 2px 9px #b982081c!important;color:#171717!important}
+.brand-symbol{display:block;width:100%;height:100%}
+.brand-name,h1,h2,h3,.section-title h3{color:#171717!important}
+.brand-tag,.date,.stat-label,.stat-note,.action small,.game small,.game-placeholder p{color:#686868!important}
+.hero{background:linear-gradient(120deg,#fffaf0,#ffffff 70%)!important;border:1px solid #e2c36e!important;box-shadow:0 5px 18px rgba(40,30,10,.045)!important}
+.hero p{color:#555!important}
+.hero-emblem{background:#fffaf0!important;border:1px solid #d5a323!important;color:#171717!important}
+.hero-emblem .brand-symbol{width:74%;height:74%}
+.eyebrow,.gold,.text-link{color:#9a6b00!important}
+.promo-slider{background:#fffaf0!important;border-color:#d5a323!important;box-shadow:0 5px 18px rgba(0,0,0,.05)!important}
+.promo-slide{background-color:#fff3cf!important}
+.promo-slide:after{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent)!important}
+.promo-slide h2,.promo-slide h3,.promo-slide p,.promo-slide strong{color:#171717!important;text-shadow:none!important}
+.game-strip{background:#fff!important}
+.game-chip,.game,.stat,.action,.match-card,.panel,.promo-card,.game-placeholder,.coupon-pick{background:#fff!important;color:#171717!important;border:1px solid #e7dcc2!important;box-shadow:0 3px 12px rgba(40,30,10,.04)!important}
+.game-chip{background:#fffaf0!important}
+.game-chip strong,.game strong,.action strong,.match-card strong,.panel strong{color:#171717!important}
+.game-chip small,.game small,.action small,.panel p,.match-meta{color:#686868!important}
+.promo-card{background:linear-gradient(120deg,#fff8e5,#fff)!important}
+.promo-card h3{color:#8d6500!important}
+.odd{background:#fff8e6!important;color:#171717!important;border:1px solid #e3cf9b!important}
+.odd span{color:#686868!important}.odd b{color:#8d6500!important}
+.subtab{background:#fff!important;color:#555!important;border-color:#e1d6bd!important}
+.subtab.active,.gold-btn{background:#d9a928!important;color:#171717!important;border-color:#c99518!important}
+.ghost-btn,.icon-btn{background:#fff!important;color:#171717!important;border-color:#dfd3b6!important}
+.avatar{background:#fff8e6!important;color:#8d6500!important;border-color:#d7ad48!important}
+.bottom-nav,.nav-bar{background:#fff!important;border-top:1px solid #e6dcc4!important}
+.nav-item{color:#666!important}.nav-item.active{color:#9a6b00!important}
+.pill,.hero-label{background:#fff3ce!important;color:#8d6500!important;border-color:#e4cf91!important}
+.game-placeholder{background:#fffaf0!important}
+
+
+/* New sports-first home layout */
+:root{--bg:#fff;--surface:#fff;--surface2:#fffaf0;--surface3:#f5ecd5;--gold:#c18b13;--gold2:#e0b33a;--gold-soft:rgba(224,179,58,.16);--text:#171717;--muted:#6b6b6b;--line:#e8dfc9}
+body{background:#fff!important;color:#171717!important}
+.topbar{background:#fff!important;border-bottom:2px solid #e7d6a8!important;box-shadow:0 2px 12px #0000000a}
+.brand-mark{background:#171717!important;border-radius:50%!important;border:2px solid #d5a323!important;box-shadow:none!important;padding:2px}
+.brand-symbol{width:100%;height:100%;display:block}
+.brand-name,h1,h2,h3{color:#171717}
+.icon-btn{background:#fff!important;color:#171717!important;border-color:#d9c99e!important}
+.avatar{background:#fff5d8!important;color:#9a6b00!important}
+.container{padding-top:15px}
+.welcome{margin-bottom:13px}
+.eyebrow{color:#a87908}
+.sports-promo-banner{position:relative;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:150px;padding:20px;border-radius:16px;background:linear-gradient(110deg,#21180a,#5b410b 55%,#d6a42a);color:white;border:1px solid #d5a323;box-shadow:0 5px 16px #8b641b22}
+.banner-copy{position:relative;z-index:2;max-width:72%}.banner-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#f8df9b}.banner-copy h2{font-size:clamp(21px,5vw,30px);line-height:1.05;margin:6px 0;color:#fff}.banner-copy p{font-size:11px;margin:0 0 12px;color:#fff4d9}
+.banner-cta{border:0;border-radius:8px;background:#f4c84e;color:#201707;padding:9px 12px;font-weight:900;font-size:11px}.banner-ball{position:absolute;right:90px;bottom:-18px;font-size:100px;opacity:.16}.banner-trophy{font-size:52px;filter:drop-shadow(0 4px 5px #0005)}
+.home-game-strip{display:flex;gap:10px;overflow-x:auto;padding:15px 0 12px;scrollbar-width:none}.home-game-strip::-webkit-scrollbar{display:none}
+.home-game{flex:0 0 82px;border:0;background:transparent;color:#171717;display:grid;justify-items:center;gap:5px;padding:2px}
+.home-game span{width:58px;height:58px;display:grid;place-items:center;border:1px solid #e5d6b0;border-radius:14px;background:#fffaf0;font-size:28px;box-shadow:0 3px 10px #0000000a}
+.home-game b{font-size:11px;white-space:nowrap}
+.home-filter-row{display:flex;gap:9px;margin:6px 0 13px}.home-filter{border:1px solid #d9d9d9;border-radius:28px;background:#fff;color:#555;padding:10px 16px;font-weight:850}.home-filter.active{background:#d6a52a;border-color:#d6a52a;color:#171717}
+.home-match-card{border-radius:16px;padding:14px;background:linear-gradient(135deg,#152e49,#234f70);color:#fff;box-shadow:0 5px 15px #00000018}
+.home-match-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:900;color:#f4d77f}.home-match-body{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 0 13px}.home-team{display:grid;gap:5px;justify-items:start;font-size:13px}.home-team:last-child{justify-items:end}.team-ball{font-size:24px}.home-vs{color:#f4d77f;font-size:14px}
+.home-odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.home-odds button{border:1px solid #c6d2dc;border-radius:8px;background:#fff;color:#171717;padding:7px}.home-odds small{display:block;color:#6b6b6b;font-weight:800}.home-odds b{font-size:17px}.home-demo-note{font-size:9px;color:#e7e7e7;margin-top:9px}
+.home-section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 11px}.home-section-title h2{font-size:18px;margin:0}.home-section-title button{border:0;background:#e0b33a;color:#171717;border-radius:8px;padding:9px 12px;font-weight:900}
+.combined-card{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:10px;border:1px solid #e4d6b3;border-radius:13px;background:#fff;box-shadow:0 3px 12px #00000008}
+.combined-rank{flex:0 0 48px;height:48px;display:grid;place-items:center;background:#e0b33a;color:#171717;border-radius:9px;font-size:20px;font-weight:950}
+.combined-content{min-width:0;flex:1}.combined-line{display:flex;justify-content:space-between;gap:8px;font-size:11px}.combined-line span{font-size:9px;background:#fff2c9;color:#8a6100;padding:3px 6px;border-radius:5px;font-weight:900}.combined-pick{display:flex;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #eee5d2;font-size:11px;color:#333}.combined-pick strong{background:#e0b33a;border-radius:6px;padding:4px 8px;color:#171717}
+.home-demo-foot{font-size:10px;color:#777;line-height:1.5;margin:13px 0 20px}
+.bottom-nav{background:#fff!important;border-top:1px solid #e7dcc3!important;box-shadow:0 -3px 12px #00000008}.nav-item{color:#777!important}.nav-item.active{color:#b17c08!important}
+.page{background:#fff}
+@media(max-width:680px){.container{padding:15px 10px 20px}.sports-promo-banner{min-height:138px;padding:16px}.banner-trophy{font-size:42px}.home-game{flex-basis:76px}.home-match-card{padding:12px}.home-match-head{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<div class="brand"><div class="brand-mark"><svg aria-label="Logo LE GÉNIE PARYAJ" class="brand-symbol" viewbox="0 0 64 64"><circle cx="32" cy="32" fill="#171717" r="29" stroke="#d5a323" stroke-width="3"></circle><path d="M43 20a18 18 0 1 0 5 14H33v-7h22v7c-1 13-10 22-23 22A24 24 0 1 1 49 17z" fill="#e0b33a"></path><path d="M20 10l4 5 7-8 5 8 7-5-2 10H22z" fill="#e0b33a"></path></svg></div><div><div class="brand-name">LE GÉNIE PARYAJ</div><span class="brand-tag">ESPÒ • ESTRATEJI • PASYON</span></div></div>
+<div class="top-actions"><button class="icon-btn" onclick="notify('Notifikasyon yo ap aktive pita.')">♧</button><div class="avatar">G</div></div>
+</header>
+<main class="container">
+<section class="page active" id="home">
+<div class="sports-promo-banner">
+<div class="banner-ball">⚽</div>
+<div class="banner-copy">
+<span class="banner-kicker">LE GÉNIE PARYAJ</span>
+<h2>JWE • PARYE • GAGNE</h2>
+<p>Espò, Bòlèt ak jwèt ou renmen yo nan yon sèl kote.</p>
+<button class="banner-cta" onclick="showPage('promos')">Dekouvri pwomosyon yo <b>›</b></button>
+</div>
+<div class="banner-trophy">🏆</div>
+</div>
+<div aria-label="Kategori jwèt" class="home-game-strip">
+<button class="home-game" onclick="showPage('play','sports')"><span>⚽</span><b>Tout espò</b></button>
+<button class="home-game" onclick="showPage('promos')"><span>🎁</span><b>Promos</b></button>
+<button class="home-game" onclick="showPage('play','aviator')"><span>✈️</span><b>Aviator</b></button>
+<button class="home-game" onclick="showPage('play','casino')"><span>🎲</span><b>Kazino</b></button>
+<button class="home-game" onclick="showPage('play','bolet')"><span>🎱</span><b>Bòlèt</b></button>
+<button class="home-game" onclick="showPage('play','jackpot')"><span>🏆</span><b>Jackpot</b></button>
+</div>
+<div class="home-filter-row">
+<button class="home-filter active" onclick="setHomeFilter(this,'matches')">🔥 Top match yo</button>
+<button class="home-filter" onclick="setHomeFilter(this,'games')">🎮 Top jwèt yo</button>
+</div>
+<section class="home-section" id="homeMatches">
+<div class="home-match-card">
+<div class="home-match-head"><span>⚽ CHANPYONA DEMO</span><span>JODI A · 20:00</span></div>
+<div class="home-match-body">
+<div class="home-team"><span class="team-ball">⚽</span><b>Nò FC</b></div>
+<strong class="home-vs">VS</strong>
+<div class="home-team"><span class="team-ball">⚽</span><b>Sid United</b></div>
+</div>
+<div class="home-odds">
+<button onclick="showPage('play','sports')"><small>1</small><b>1.85</b></button>
+<button onclick="showPage('play','sports')"><small>X</small><b>3.20</b></button>
+<button onclick="showPage('play','sports')"><small>2</small><b>4.10</b></button>
+</div>
+<div class="home-demo-note">Kòt demonstrasyon sèlman · Match ak kòt reyèl poko konekte.</div>
+</div>
+</section>
+<section class="home-section" id="homeGames" style="display:none">
+<div class="home-top-games">
+<button onclick="showPage('play','casino')"><span>🎲</span><b>Kazino</b><small>Jwèt kazino</small></button>
+<button onclick="showPage('play','aviator')"><span>✈️</span><b>Aviator</b><small>Jwèt avyon</small></button>
+<button onclick="showPage('play','bolet')"><span>🎱</span><b>Bòlèt</b><small>Tiraj midi ak aswè</small></button>
+</div>
+</section>
+<div class="home-section-title">
+<h2>⭐ TOP COMBINÉS</h2>
+<button onclick="showPage('play','sports')">Wè plis ›</button>
+</div>
+<div class="combined-card">
+<div class="combined-rank">#1</div>
+<div class="combined-content">
+<div class="combined-line"><b>⚽ Nò FC - Sid United</b><span>DEMO</span></div>
+<div class="combined-pick">Gayan match la: Nò FC <strong>1.85</strong></div>
+</div>
+</div>
+<div class="combined-card">
+<div class="combined-rank">#2</div>
+<div class="combined-content">
+<div class="combined-line"><b>⚽ Match demonstrasyon</b><span>DEMO</span></div>
+<div class="combined-pick">Plis pase 1.5 gòl <strong>1.71</strong></div>
+</div>
+</div>
+<p class="home-demo-foot">Tout match ak kòt ki parèt la yo se egzanp demonstrasyon. N ap konekte done espòtif reyèl yo nan pwochen etap la.</p>
+</section>
+<section class="page" id="play">
+<div class="welcome"><div><div class="eyebrow">CHWAZI KATEGORI OU</div><h1>Jwe kounye a</h1></div><span class="pill">DEMO</span></div>
+<div class="subtabs" id="playTabs">
+<button class="subtab active" data-tab="sports" onclick="switchPlay('sports')">⚽ Espò</button>
+<button class="subtab" data-tab="bolet" onclick="switchPlay('bolet')">🎱 Bòlèt</button>
+<button class="subtab" data-tab="casino" onclick="switchPlay('casino')">🃏 Kazino</button>
+<button class="subtab" data-tab="aviator" onclick="switchPlay('aviator')">✈️ Aviator</button>
+<button class="subtab" data-tab="crash" onclick="switchPlay('crash')">🚀 Crash</button>
+<button class="subtab" data-tab="virtual" onclick="switchPlay('virtual')">🥽 Virtuel</button>
+<button class="subtab" data-tab="jackpot" onclick="switchPlay('jackpot')">🏆 Jackpot</button>
+<button class="subtab" data-tab="livecasino" onclick="switchPlay('livecasino')">🎰 Live Casino</button>
+</div>
+<div id="sportsView">
+<div class="section-title"><h3>Match foutbòl</h3><span class="pill">KÒT DEMO</span></div>
+<article class="match-card"><div class="match-top"><span>CHANPYONA EGZANP</span><span>JODI A · 20:00</span></div><div class="match-teams"><div class="team">Ekip Lakay</div><div class="versus">VS</div><div class="team">Ekip Vizitè</div></div><div class="odds"><button class="odd" onclick="addPick('Ekip Lakay genyen','1.85')"><span>1</span><b>1.85</b></button><button class="odd" onclick="addPick('Match nul','3.20')"><span>X</span><b>3.20</b></button><button class="odd" onclick="addPick('Ekip Vizitè genyen','4.10')"><span>2</span><b>4.10</b></button></div></article>
+<article class="match-card"><div class="match-top"><span>MATCH AMIKAL DEMO</span><span>DEMEN · 15:30</span></div><div class="match-teams"><div class="team">Nò FC</div><div class="versus">VS</div><div class="team">Sid United</div></div><div class="odds"><button class="odd" onclick="addPick('Nò FC genyen','2.10')"><span>1</span><b>2.10</b></button><button class="odd" onclick="addPick('Match nul','2.90')"><span>X</span><b>2.90</b></button><button class="odd" onclick="addPick('Sid United genyen','3.25')"><span>2</span><b>3.25</b></button></div></article>
+<button class="gold-btn full" onclick="showPage('coupons')">Gade koupon mwen →</button>
+</div>
+<div id="boletView" style="display:none">
+<div class="panel"><div class="eyebrow">BÒLÈT AYISYEN</div><h3>Chwazi tiraj la</h3><div class="subtabs"><button class="subtab active">New York</button><button class="subtab">Florida</button><button class="subtab">Georgia</button></div><div class="subtabs"><button class="subtab active">Midi</button><button class="subtab">Aswè</button></div>
+<div class="game-grid" style="margin:12px 0"><button class="game" onclick="switchBoletType('number')"><div class="game-icon">🎱</div><strong>Bòlèt</strong><small>Nimewo</small></button><button class="game" onclick="switchBoletType('loto4')"><div class="game-icon">4️⃣</div><strong>Loto 4 chif</strong><small>1000x</small></button><button class="game" onclick="switchBoletType('loto5')"><div class="game-icon">5️⃣</div><strong>Loto 5 chif</strong><small>25000x</small></button><button class="game" onclick="switchBoletType('maryaj')"><div class="game-icon">💛</div><strong>Maryaj</strong><small>1000x</small></button><button class="game" onclick="switchBoletType('premye')"><div class="game-icon">🥇</div><strong>Premye lo</strong><small>50x</small></button><button class="game" onclick="switchBoletType('dezyem')"><div class="game-icon">🥈</div><strong>Dezyèm lo</strong><small>20x</small></button><button class="game" onclick="switchBoletType('twazyem')"><div class="game-icon">🥉</div><strong>Twazyèm lo</strong><small>10x</small></button></div>
+<div id="boletType-number"><div class="field"><label>NIMEWO OU VLE JWE (2 CHIF)</label><input id="boletNumber" inputmode="numeric" maxlength="2" placeholder="Egzanp: 27"/></div><div class="field"><label>MIZ OU (HTG)</label><input id="boletStake" min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="addBolet()">Ajoute nimewo nan koupon</button></div>
+<div id="boletType-loto4" style="display:none"><div class="field"><label>NIMEWO LOTO 4 CHIF</label><input inputmode="numeric" maxlength="4" placeholder="0000"/></div><div class="field"><label>MIZ OU (HTG)</label><input min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="notify('Loto 4 chif: demo sèlman.')">Ajoute nan koupon</button></div>
+<div id="boletType-loto5" style="display:none"><div class="field"><label>NIMEWO LOTO 5 CHIF</label><input inputmode="numeric" maxlength="5" placeholder="00000"/></div><div class="field"><label>MIZ OU (HTG)</label><input min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="notify('Loto 5 chif: demo sèlman.')">Ajoute nan koupon</button></div>
+<div id="boletType-maryaj" style="display:none"><div class="field"><label>PREMYE NIMEWO</label><input inputmode="numeric" maxlength="2" placeholder="00"/></div><div class="field"><label>DEZYÈM NIMEWO</label><input inputmode="numeric" maxlength="2" placeholder="00"/></div><div class="field"><label>MIZ OU (HTG)</label><input min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="notify('Maryaj: demo sèlman.')">Ajoute nan koupon</button></div>
+<div id="boletType-premye" style="display:none"><div class="field"><label>NIMEWO PREMYE LO</label><input inputmode="numeric" maxlength="2" placeholder="00"/></div><div class="field"><label>MIZ OU (HTG)</label><input min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="notify('Premye lo: demo sèlman.')">Ajoute nan koupon</button></div>
+<div id="boletType-dezyem" style="display:none"><div class="field"><label>NIMEWO DEZYÈM LO</label><input inputmode="numeric" maxlength="2" placeholder="00"/></div><div class="field"><label>MIZ OU (HTG)</label><input min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="notify('Dezyèm lo: demo sèlman.')">Ajoute nan koupon</button></div>
+<div id="boletType-twazyem" style="display:none"><div class="field"><label>NIMEWO TWAZYÈM LO</label><input inputmode="numeric" maxlength="2" placeholder="00"/></div><div class="field"><label>MIZ OU (HTG)</label><input min="10" placeholder="Minimòm 10 HTG" type="number"/></div><button class="gold-btn full" onclick="notify('Twazyèm lo: demo sèlman.')">Ajoute nan koupon</button></div>
+<p class="stat-note">Tout jwèt loto ak lo yo parèt sèlman anndan seksyon Bòlèt la.</p>
+</div>
+</div>
+<div id="casinoView" style="display:none"><div class="game-placeholder"><div><div class="big">🃏 🎰</div><h3>Kazino</h3><p>Espas jwèt kazino yo pare pou resevwa jwèt ak founisè ki pral konekte pita.</p><span class="pill">AP PREPARE</span></div></div></div>
+<div id="aviatorView" style="display:none"><div class="game-placeholder"><div><div class="big">✈️</div><h3>Aviator</h3><p>Entèfas Aviator la ap vini nan pwochen etap la. Pa gen jwèt reyèl ki aktive kounye a.</p><span class="pill">AP PREPARE</span></div></div></div>
+<div id="crashView" style="display:none"><div class="game-placeholder"><div><div class="big">🚀</div><h3>Crash</h3><p>Jwèt Crash la ap gen pwòp ekran li lè nou entegre sistèm jwèt la.</p><span class="pill">AP PREPARE</span></div></div></div>
+<div id="virtualView" style="display:none"><div class="game-placeholder"><div><div class="big">🥽</div><h3>Espò Virtuel</h3><p>Espò virtuel yo ap parèt isit la lè rezilta ak match yo konekte.</p><span class="pill">AP PREPARE</span></div></div></div>
+<div id="jackpotView" style="display:none"><div class="game-placeholder"><div><div class="big">🏆</div><h3>Jackpot</h3><p>Jackpot ap gen pwòp paj li pou òf ak tiraj ki disponib yo.</p><span class="pill">AP PREPARE</span></div></div></div>
+<div id="livecasinoView" style="display:none"><div class="game-placeholder"><div><div class="big">🎰</div><h3>Live Casino</h3><p>Espas Live Casino a ap pare pou entegrasyon jwèt an dirèk.</p><span class="pill">AP PREPARE</span></div></div></div>
+</section>
+<section class="page" id="promos">
+<div class="welcome"><div><div class="eyebrow">LE GÉNIE PARYAJ</div><h1>Pwomosyon</h1></div><span class="pill">+18</span></div>
+<div class="promo-card"><h3>🎉 Pwomosyon espesyal</h3><p>Gade isit la tout òf ak kanpay LE GÉNIE PARYAJ ap pibliye. Kondisyon chak òf ap parèt klè anvan kliyan an patisipe.</p><span class="pill">DETAY YO AP VINI</span></div>
+<div class="promo-card"><h3>⚽ Òf Espò</h3><p>Espas pou pwomosyon ki konsène paryaj espòtif yo.</p><span class="pill">AP PREPARE</span></div>
+<div class="promo-card"><h3>🎱 Òf Bòlèt</h3><p>Espas pou pwomosyon ki konsène tiraj Bòlèt yo.</p><span class="pill">AP PREPARE</span></div>
+<div class="info">Pa gen okenn bonis oswa òf lajan ki aktive nan demonstrasyon sa a. N ap mete montan, kondisyon ak dat validite yo sèlman lè administratè a defini yo.</div>
+</section>
+<section class="page" id="coupons">
+<div class="welcome"><div><div class="eyebrow">SELEKSYON OU YO</div><h1>Koupon mwen</h1></div><span class="pill">0 AKTIF</span></div>
+<div class="panel"><div class="section-title" style="margin-top:0"><h3>Koupon demonstrasyon</h3><span class="pill">APERÇU</span></div><div class="coupon-pick" id="couponContent">Ou poko chwazi okenn seleksyon.<br/><small>Chwazi yon kòt nan seksyon Jwe a pou wè kijan koupon an ap parèt.</small></div><div class="field"><label>MIZ (HTG) — DEMO SÈLMAN</label><input min="10" placeholder="Antre montan egzanp lan" type="number"/></div><button class="gold-btn full" onclick="notify('Koupon reyèl poko aktive.')">Konfime koupon (demo)</button><button class="ghost-btn full" onclick="clearPicks()" style="margin-top:9px">Efase seleksyon yo</button></div>
+<div class="section-title"><h3>Istwa koupon</h3></div><div class="panel"><div class="coupon-pick">Pa gen okenn koupon nan istwa a.</div></div>
+</section>
+<section class="page" id="wallet">
+<div class="welcome"><div><div class="eyebrow">JESYON LAJAN OU</div><h1>Bous mwen</h1></div><span class="pill">HTG</span></div>
+<div class="stat" style="margin-bottom:13px"><div class="stat-label">BALANS DEMONSTRASYON</div><div class="stat-value gold">0.00 HTG</div><div class="stat-note">Pa konekte ak peman reyèl.</div></div>
+<div class="quick-actions"><button class="action" onclick="notify('Depo MonCash/NatCash poko konekte.')"><span class="action-icon">＋</span><span><strong>Depoze</strong><small>MonCash / NatCash</small></span></button><button class="action" onclick="notify('Retrè poko aktive.')"><span class="action-icon">↗</span><span><strong>Retire</strong><small>Sou nimewo verifye ou</small></span></button></div>
+<div class="info">Lè koneksyon ofisyèl MonCash ak NatCash disponib, n ap aktive depo ak retrè otomatik yo. Pa gen lajan reyèl k ap deplase nan demonstrasyon sa a.</div>
+<div class="section-title"><h3>Dènye tranzaksyon</h3></div><div class="panel"><div class="coupon-pick">Pa gen tranzaksyon pou kounye a.</div></div>
+</section>
+<section class="page" id="account">
+<div class="welcome"><div><div class="eyebrow">ESPAS PÈSONÈL OU</div><h1>Kont mwen</h1></div></div>
+<div class="profile-head"><div class="profile-avatar">G</div><div><strong>Envite</strong><small style="display:block;color:var(--muted);font-size:11px">Kreye kont ou pou kòmanse</small></div></div>
+<div class="panel">
+<div class="list-row"><div><strong>Enfòmasyon pèsonèl</strong><small>Non, telefòn ak imèl</small></div><span>›</span></div>
+<div class="list-row"><div><strong>Verifikasyon telefòn</strong><small>Pwoteje kont ou</small></div><span>›</span></div>
+<div class="list-row"><div><strong>Lang</strong><small>Kreyòl ayisyen</small></div><span>›</span></div>
+<div class="list-row"><div><strong>Sekirite ak modpas</strong><small>Jere aksè kont ou</small></div><span>›</span></div>
+<div class="list-row"><div><strong>Èd ak sipò</strong><small>Kontakte ekip sipò a</small></div><span>›</span></div>
+</div>
+<button class="gold-btn full" onclick="notify('Enskripsyon ap konstwi nan pwochen etap la.')">Kreye kont / Konekte</button>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-item active" data-page="home" onclick="showPage('home')"><span class="nav-icon">⌂</span>Menu</button>
+<button class="nav-item" data-page="play" onclick="showPage('play','sports')"><span class="nav-icon">🔥</span>Top paris</button>
+<button class="nav-item" data-page="play" onclick="showPage('play','sports')"><span class="nav-icon">◷</span>Live</button>
+<button class="nav-item" data-page="play" onclick="showPage('play','aviator')"><span class="nav-icon">✈</span>Aviator</button>
+<button class="nav-item" data-page="coupons" onclick="showPage('coupons')"><span class="nav-icon">▤</span>Mes paris</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+let picks=[];
+function showPage(id,sub){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='play'&&sub)switchPlay(sub)} 
+function setHomeFilter(btn,which){document.querySelectorAll('.home-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('homeMatches').style.display=which==='matches'?'block':'none';document.getElementById('homeGames').style.display=which==='games'?'block':'none'}
+function switchPlay(tab){document.querySelectorAll('#playTabs .subtab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['sports','bolet','casino','aviator','crash','virtual','jackpot','livecasino'].forEach(t=>{const el=document.getElementById(t+'View');if(el)el.style.display=t===tab?'block':'none'});if(tab==='bolet')switchBoletType('number')}
+function switchBoletType(type){['number','loto4','loto5','maryaj','premye','dezyem','twazyem'].forEach(t=>{const el=document.getElementById('boletType-'+t);if(el)el.style.display=t===type?'block':'none'})}
+let promoIndex=0;function setPromo(i,e){if(e)e.stopPropagation();promoIndex=i;document.querySelectorAll('.promo-slide').forEach((s,n)=>s.classList.toggle('active',n===i));document.querySelectorAll('.promo-dot').forEach((d,n)=>d.classList.toggle('active',n===i))}
+setInterval(()=>{if(document.querySelectorAll('.promo-slide').length)setPromo((promoIndex+1)%3)},5000);
+function addPick(name,odd){if(!picks.some(p=>p.name===name)){picks.push({name,odd})}renderPicks();notify('Seleksyon an ajoute nan koupon demo a.')}
+function addBolet(){let n=document.getElementById('boletNumber').value.trim(),s=Number(document.getElementById('boletStake').value);if(!/^\d{2}$/.test(n)||s<10){notify('Antre yon nimewo 2 chif ak yon miz omwen 10 HTG.');return}picks.push({name:'Bòlèt '+n,odd:'Miz '+s+' HTG'});renderPicks();document.getElementById('boletNumber').value='';notify('Nimewo a ajoute nan koupon demo a.')}
+function renderPicks(){let html=picks.length?picks.map((p,i)=>`<div class="list-row"><div><strong>${p.name}</strong><small>${p.odd}</small></div><button class="text-link" onclick="removePick(${i})">Retire</button></div>`).join(''):'Ou poko chwazi okenn seleksyon.<br><small>Chwazi yon kòt nan seksyon Jwe a.</small>';document.getElementById('couponContent').innerHTML=html}
+function removePick(i){picks.splice(i,1);renderPicks()}
+function clearPicks(){picks=[];renderPicks();notify('Seleksyon yo efase.')}
+let toastTimer;function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+</script>
+</body>
+</html>
